@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Pinnekjøtt til kl. 19:00 på julaften</title>
+<meta name="description" content="Oppskrift på pinnekjøtt, handleliste, forhåndsbehandling og timere for alle deloppgaver – slik at alt er klart til kl. 19:00 den 24. desember.">
+<style>
+  :root{
+    --green:#14532d; --green2:#166534; --dark:#0c2b18;
+    --red:#b91c1c; --red2:#991b1b; --gold:#fbbf24; --gold2:#f59e0b;
+    --cream:#fff8e7; --paper:#fffdf5; --ink:#2b2118; --muted:#6b5d4f;
+    --card-shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background:
+      radial-gradient(1000px 500px at 50% -10%, #2f7a3d 0%, transparent 60%),
+      radial-gradient(800px 400px at 90% 10%, #7f1d1d 0%, transparent 55%),
+      linear-gradient(180deg, #0e3a1f 0%, #123f24 35%, #5b1a1a 75%, #7c1d1d 100%);
+    background-attachment:fixed; min-height:100vh;
+  }
+  #snow{position:fixed; inset:0; pointer-events:none; z-index:1}
+  .wrap{position:relative; z-index:2; max-width:1080px; margin:0 auto; padding:0 18px 60px}
+
+  /* ---- julelys ---- */
+  .lights{position:sticky; top:0; z-index:10; display:flex; justify-content:center; gap:22px;
+    padding:10px 12px 14px; background:linear-gradient(180deg, rgba(6,26,13,.95), rgba(6,26,13,0));
+    overflow:hidden}
+  .lights::before,.lights::after{content:""; position:absolute; top:8px; left:0; right:0; height:2px;
+    background:rgba(255,255,255,.25)}
+  .bulb{width:14px; height:20px; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; position:relative;
+    box-shadow:0 0 14px 4px currentColor; animation:twinkle 1.6s ease-in-out infinite}
+  .bulb::before{content:""; position:absolute; top:-6px; left:4px; width:6px; height:6px; background:#d9d9d9; border-radius:2px}
+  @keyframes twinkle{0%,100%{opacity:1; filter:brightness(1.25)}50%{opacity:.35; filter:brightness(.7)}}
+
+  /* ---- hero ---- */
+  header.hero{text-align:center; color:#fff; padding:28px 10px 8px}
+  .tree-row{font-size:34px; letter-spacing:10px; filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+  h1{font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.1rem,6vw,3.6rem); margin:10px 0 6px;
+    color:var(--gold); text-shadow:0 3px 0 #7c2d12, 0 6px 18px rgba(0,0,0,.55); letter-spacing:.5px}
+  .sub{font-size:clamp(1rem,2.5vw,1.25rem); color:#fef3c7; margin:0 auto 18px; max-width:640px}
+  .sub b{color:#fff}
+  nav{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:14px 0 22px}
+  nav a{color:#fff; text-decoration:none; font-weight:600; padding:9px 16px; border:1px solid rgba(251,191,36,.7);
+    border-radius:999px; background:rgba(185,28,28,.55); backdrop-filter:blur(4px)}
+  nav a:hover{background:var(--red); border-color:var(--gold)}
+
+  .countdown{background:linear-gradient(180deg,#fffdf5,#ffe9b8); border:3px solid var(--gold);
+    border-radius:20px; box-shadow:var(--card-shadow), inset 0 0 0 2px #fff; padding:20px 16px 16px; max-width:760px; margin:0 auto}
+  .countdown h2{margin:0 0 4px; font-family:Georgia,serif; color:var(--red2); font-size:1.3rem}
+  .countdown .target{margin:0 0 14px; color:var(--muted); font-weight:600}
+  .digits{display:flex; gap:10px; justify-content:center; flex-wrap:wrap}
+  .digit{background:var(--green); color:#fff; min-width:86px; padding:12px 8px; border-radius:14px;
+    box-shadow:inset 0 -5px 0 rgba(0,0,0,.25), 0 4px 10px rgba(0,0,0,.25)}
+  .digit b{display:block; font-size:2rem; font-variant-numeric:tabular-nums}
+  .digit span{font-size:.8rem; text-transform:uppercase; letter-spacing:1px; color:#fde68a}
+
+  /* ---- hvor er du nå ---- */
+  .where{max-width:760px; margin:16px auto 0; background:linear-gradient(135deg,#b91c1c,#7f1d1d);
+    border:2px solid var(--gold); border-radius:18px; color:#fff; padding:16px 18px; box-shadow:var(--card-shadow)}
+  .where h2{margin:0 0 6px; font-size:1.05rem; letter-spacing:.4px}
+  .where .clock{font-variant-numeric:tabular-nums; font-weight:700; color:var(--gold)}
+  .where p{margin:6px 0; line-height:1.5}
+  .where .big{font-size:1.15rem; font-weight:700}
+  .where .row3{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:12px}
+  .where .mini{background:rgba(0,0,0,.25); border:1px solid rgba(251,191,36,.5); border-radius:12px; padding:10px 12px}
+  .where .mini small{display:block; text-transform:uppercase; letter-spacing:1px; color:#fde68a; font-size:.72rem; margin-bottom:4px}
+  .where .mini b{font-size:.98rem}
+  .where .mini span{display:block; color:#fecaca; font-size:.88rem; margin-top:3px}
+  .track{margin-top:14px}
+  .track .bar{height:12px; background:rgba(0,0,0,.4); border-radius:999px; overflow:hidden; border:1px solid rgba(251,191,36,.6)}
+  .track .fill{height:100%; width:0%; background:linear-gradient(90deg,var(--gold2),var(--gold)); transition:width 1s linear}
+  .track .labels{display:flex; justify-content:space-between; font-size:.8rem; color:#fde68a; margin-top:5px}
+  .running{max-width:760px; margin:16px auto 0; background:linear-gradient(135deg,#7f1d1d,#991b1b);
+    border:2px solid var(--gold); border-radius:18px; color:#fff; padding:16px 18px; box-shadow:var(--card-shadow)}
+  .running[hidden]{display:none}
+  .running h2{margin:0 0 10px; font-size:1.05rem; letter-spacing:.4px}
+  .running .run-row{background:rgba(0,0,0,.25); border:1px solid rgba(251,191,36,.5); border-radius:12px;
+    padding:12px 14px; margin:8px 0; display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .running .run-row .run-title{font-weight:800; flex:1; min-width:180px}
+  .running .run-row .run-status{font-variant-numeric:tabular-nums; font-weight:700; color:var(--gold)}
+  .running .run-row .run-bar{flex-basis:100%; height:10px; background:rgba(0,0,0,.4); border-radius:999px; overflow:hidden; border:1px solid rgba(251,191,36,.5)}
+  .running .run-row .run-bar div{height:100%; width:0%; background:linear-gradient(90deg,var(--gold2),var(--gold))}
+  .running .btn{box-shadow:0 3px 0 #7f1d1d}
+  .settings{max-width:760px; margin:16px auto 0; background:linear-gradient(180deg,#fffdf5,#ffe9b8);
+    border:3px solid var(--gold); border-radius:18px; padding:16px 18px; box-shadow:var(--card-shadow)}
+  .settings h2{margin:0 0 12px; font-family:Georgia,serif; color:var(--red2); font-size:1.25rem}
+  .settings .row{display:flex; flex-wrap:wrap; gap:14px; align-items:end}
+  .settings label{display:flex; flex-direction:column; gap:5px; font-weight:700; font-size:.9rem}
+  .settings input{font:inherit; padding:8px 10px; border:1px solid #d9a441; border-radius:10px; background:#fff; min-width:130px}
+  .settings .note{margin:12px 0 0; color:var(--muted); line-height:1.5}
+
+  section{background:var(--paper); border-radius:20px; border:3px solid var(--gold);
+    box-shadow:var(--card-shadow); padding:26px 22px; margin-top:28px}
+  section>h2{font-family:Georgia,serif; color:var(--red2); margin:0 0 6px; font-size:1.7rem}
+  section>.lede{color:var(--muted); margin:0 0 18px; line-height:1.55}
+  .orn{color:var(--gold2)}
+
+  /* handleliste */
+  .shop-tools{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:16px}
+  .shop-tools .status{font-weight:700; color:var(--green2)}
+  button{cursor:pointer; font:inherit}
+  .btn{background:linear-gradient(180deg,#dc2626,#991b1b); color:#fff; border:1px solid #7f1d1d;
+    padding:9px 16px; border-radius:999px; font-weight:700; box-shadow:0 3px 0 #7f1d1d}
+  .btn:hover{filter:brightness(1.1)}
+  .btn:active{transform:translateY(2px); box-shadow:0 1px 0 #7f1d1d}
+  .btn.green{background:linear-gradient(180deg,#16a34a,#14532d); box-shadow:0 3px 0 #14532d; border-color:#14532d}
+  .btn.ghost{background:#fff; color:var(--red2); border:1px solid var(--gold2); box-shadow:none}
+  .shop-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px}
+  .shop-cat{border:1px dashed #d9a441; border-radius:14px; padding:14px; background:#fffaf0}
+  .shop-cat h3{margin:0 0 10px; color:var(--green); font-size:1.05rem}
+  .shop-cat label{display:flex; gap:9px; align-items:flex-start; padding:6px 2px; cursor:pointer; line-height:1.4}
+  .shop-cat input{margin-top:3px; width:17px; height:17px; accent-color:var(--green)}
+  .shop-cat label.done span{text-decoration:line-through; color:var(--muted)}
+  .shop-cat .when{display:block; font-size:.82rem; color:var(--red2); font-weight:600}
+
+  /* oppgaver */
+  .task{border:2px solid #e7d3a1; border-left:8px solid var(--green2); border-radius:14px;
+    padding:16px; margin:14px 0; background:#fff; position:relative}
+  .task.next{border-left-color:var(--gold2); box-shadow:0 0 0 3px rgba(245,158,11,.35), var(--card-shadow)}
+  .task.now{border-left-color:var(--red); background:linear-gradient(180deg,#fff7e6,#fff)}
+  .task.overdue{border-left-color:#9ca3af; opacity:.92}
+  .task.done{opacity:.65}
+  .task.done .title{text-decoration:line-through}
+  .task-head{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+  .time-badge{background:var(--green); color:#fff; border-radius:10px; padding:7px 11px; font-weight:800;
+    font-variant-numeric:tabular-nums; line-height:1.25; text-align:center}
+  .time-badge small{display:block; font-size:.7rem; font-weight:600; color:#fde68a; text-transform:uppercase; letter-spacing:.5px}
+  .title{font-size:1.12rem; font-weight:800; flex:1; min-width:180px}
+  .pill{font-size:.78rem; font-weight:800; padding:5px 10px; border-radius:999px; text-transform:uppercase; letter-spacing:.4px; white-space:nowrap}
+  .pill.upcoming{background:#e0f2fe; color:#075985}
+  .pill.now{background:var(--red); color:#fff; animation:pulse 1.6s infinite}
+  .pill.overdue{background:#e5e7eb; color:#4b5563}
+  .pill.done{background:#dcfce7; color:#166534}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(185,28,28,.5)}50%{box-shadow:0 0 0 7px rgba(185,28,28,0)}}
+  .meta{color:var(--muted); font-size:.92rem; margin:8px 0 0}
+  .meta b{color:var(--ink)}
+  .count{font-weight:800; color:var(--red2); font-variant-numeric:tabular-nums}
+  .details{margin:10px 0 0; padding-left:20px; line-height:1.55}
+  .details li{margin:3px 0}
+  .task-actions{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px}
+  .task-actions label{display:flex; gap:8px; align-items:center; font-weight:700; cursor:pointer}
+  .task-actions input{width:18px; height:18px; accent-color:var(--green)}
+  .timerbar{height:10px; background:#f3f4f6; border-radius:999px; overflow:hidden; margin-top:10px; display:none}
+  .timerbar.show{display:block}
+  .timerbar div{height:100%; width:0%; background:linear-gradient(90deg,var(--gold2),var(--red))}
+  .timer-status{font-weight:700; color:var(--green2); font-variant-numeric:tabular-nums; min-height:1.2em}
+
+  /* oppskrift */
+  .cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px}
+  .cols h3{color:var(--green); margin-top:0}
+  .cols ul,.cols ol{line-height:1.6; padding-left:20px}
+  .tip{background:#fef3c7; border-left:5px solid var(--gold2); padding:12px 14px; border-radius:10px; line-height:1.55; margin-top:16px}
+  .prep-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:16px}
+  .prep{background:#f0fdf4; border:1px solid #bbf7d0; border-radius:14px; padding:16px}
+  .prep h3{margin:0 0 8px; color:var(--green)}
+  .prep .when{font-weight:800; color:var(--red2); font-size:.9rem}
+  .prep p{line-height:1.55; margin:8px 0 0}
+  footer{text-align:center; color:#fef3c7; margin-top:30px; line-height:1.6}
+  @media (prefers-reduced-motion: reduce){ .bulb{animation:none} html{scroll-behavior:auto} }
+  @media print{ #snow,.lights,nav,.task-actions .btn,.shop-tools .btn{display:none} body{background:#fff} section,.countdown{box-shadow:none} }
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="tree-row" aria-hidden="true">🎄 ❄️ 🎁 ❄️ 🎄</div>
+    <h1>Pinnekjøtt til kl. 19:00</h1>
+    <p class="sub">Alt du må kjøpe, forhåndsbehandle og gjøre – med <b>timere for hver deloppgave</b>, slik at pinnekjøttet er klart til <b id="hero-deadline">kl. 19:00 den 24. desember</b>. Oppskriften er for <b id="hero-persons">6 personer</b>.</p>
+    <nav aria-label="Innhold">
+      <a href="#hvor">📍 Hvor er du nå?</a>
+      <a href="#handleliste">🛒 Handleliste</a>
+      <a href="#tidslinje">⏰ Tidslinje &amp; timere</a>
+      <a href="#oppskrift">📖 Oppskrift</a>
+      <a href="#forhandsbehandling">🧂 Forhåndsbehandling</a>
+    </nav>
+
+    <div class="countdown" id="hvor">
+      <h2>🎅 Nedtelling til julaften</h2>
+      <p class="target" id="target-label">…</p>
+      <div class="digits" id="digits" aria-live="off"></div>
+    </div>
+
+    <div class="where" id="where-box" aria-live="polite">
+      <h2>📍 Hvor burde du være akkurat nå?</h2>
+      <p id="where-text">…</p>
+      <div class="row3" id="where-row"></div>
+      <div class="track">
+        <div class="bar"><div class="fill" id="track-fill"></div></div>
+        <div class="labels"><span id="track-start">…</span><span>⏳ Fremdrift mot 19:00</span><span>kl. 19:00 🎄</span></div>
+      </div>
+    </div>
+
+    <div class="running" id="running" hidden aria-live="polite">
+      <h2>🔴 Pågående oppgaver – timere som kjører nå</h2>
+      <div id="running-rows"></div>
+    </div>
+
+    <div class="settings">
+      <h2>⚙️ Tilpass planen</h2>
+      <div class="row">
+        <label>Antall personer
+          <input type="number" id="persons" min="1" max="20" step="1" value="6">
+        </label>
+        <label>Alt skal være ferdig – dato
+          <input type="date" id="deadline-date">
+        </label>
+        <label>Alt skal være ferdig – klokkeslett
+          <input type="time" id="deadline-time" value="19:00">
+        </label>
+        <button class="btn ghost" id="settings-reset" type="button">↺ Tilbakestill (6 pers. · 24. des. kl. 19:00)</button>
+      </div>
+      <p class="note" id="settings-note"></p>
+    </div>
+  </header>
+
+  <section id="handleliste">
+    <h2>🛒 Handlelisten – alt du må ha <span class="orn">✦</span></h2>
+    <p class="lede">Kryss av mens du handler. Varene under «Hovedrett» kjøpes <b>48 timer før</b> (pinnekjøttet må holdes tørt), resten kjøpes dagen før bløtleggingen starter.</p>
+    <div class="shop-tools">
+      <span class="status" id="shop-status"></span>
+      <button class="btn ghost" id="shop-reset" type="button">↺ Nullstill handleliste</button>
+    </div>
+    <div class="shop-grid" id="shop-grid"></div>
+  </section>
+
+  <section id="tidslinje">
+    <h2>⏰ Tidslinjen – når hver oppgave starter <span class="orn">✦</span></h2>
+    <p class="lede">Hver oppgave teller ned til <b>starttidspunktet</b>. Når tiden nærmer seg, blir den markert <b>NÅ</b>. Trykk «Start timer» for en nedtelling på selve oppgavens varighet, og kryss av når den er gjort. Fremdriften ovenfor viser hvor du burde være, basert på klokka akkurat nå.</p>
+    <div class="shop-tools">
+      <span class="status" id="task-status"></span>
+      <button class="btn ghost" id="task-reset" type="button">↺ Nullstill avhukinger</button>
+    </div>
+    <div id="tasks"></div>
+  </section>
+
+  <section id="oppskrift">
+    <h2><span id="recipe-title-text">📖 Oppskriften – pinnekjøtt for 6</span> <span class="orn">✦</span></h2>
+    <div class="cols">
+      <div>
+        <h3>🥓 Du trenger</h3>
+        <ul>
+          <li><b data-q="pinnekjott">3 kg</b> pinnekjøtt (tørket lam, ca. 500 g per person før bløtlegging)</li>
+          <li>Kaldt vann til bløtlegging (nok til å dekke kjøttet helt)</li>
+          <li>2–3 håndfuller <b>røkt flis</b> (bjørk eller gran)</li>
+          <li>Grovt salt til dryss</li>
+          <li><b data-q="poteter">1,5 kg</b> poteter</li>
+          <li><b data-q="kalrot">1 kg</b> kålrot</li>
+          <li><span data-q="smor">200 g</span> smør, sennep, <span data-q="melk">0,5 l</span> melk</li>
+          <li><b>Kubebrød:</b> <span data-q="mel">500 g</span> hvetemel, <span data-q="gjar">25 g</span> fersk gjær, <span data-q="melk">0,5 l</span> lunken melk, <span data-q="sukker">1 ss</span> sukker, <span data-q="salt">1 ts</span> salt, <span data-q="smorBrod">30 g</span> smør</li>
+          <li>Drikke: <span data-q="ol">1,5 l</span> øl <i>eller</i> kvass</li>
+        </ul>
+        <h3>🕐 Kortversjonen</h3>
+        <ol>
+          <li>Bløtlegg pinnekjøttet i kaldt vann i 20 timer (bytt vann etter 12 timer).</li>
+          <li>Bak kubebrød dagen for servering, før pinnekjøttet går i ovnen.</li>
+          <li>Ta pinnekjøttet opp, la det dryppe av, og dryss med grovt salt.</li>
+          <li>Stek på rist over flis i ovnen på 150 °C i 3,5 timer.</li>
+          <li>Kok poteter og kålrot, mos kålroten med smør.</li>
+          <li>Server med kubebrød, sennep og øl/kvass.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>👨‍🍳 Fremgangsmåte (detaljert)</h3>
+        <ol>
+          <li><b>Kjøp og oppbevar tørt:</b> Hold pinnekjøttet i papirpose eller kartong på et tørt, kjølig sted. Ikke kjøleskap, ikke plast.</li>
+          <li><b>Bløtlegg:</b> Dekk med kaldt vann. Bytt vann etter 12 timer. Totalt 20 timer.</li>
+          <li><b>Forbered ovnen:</b> Forvarm til 150 °C. Legg flisen på bunnen av stekebrettet under risten.</li>
+          <li><b>Stek:</b> Sett inn ribbene, steng døren og åpne ikke de første 2 timene. Stek i 3,5 timer til ribbene er myke og lett løsner fra beinet.</li>
+          <li><b>Kubebrød:</b> Rør gjæren ut i lunken melk, tilsett mel og resten, hev 30 minutter, form og stek på 200–225 °C i 20–25 minutter. Dekk med fuktig klut.</li>
+          <li><b>Tilbehør:</b> Kok potetene 20–25 minutter og kålroten 20 minutter. Mos kålroten med smør og litt melk, smak til med salt og pepper.</li>
+        </ol>
+        <div class="tip"><b>💡 Husk:</b> Pinnekjøttet skal være mykt, ikke hardt. Hell gjerne litt av vannet fra bløtleggingen over ribbene på slutten av stekingen for ekstra saft – og ha alltid sennep og smør på bordet.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="forhandsbehandling">
+    <h2>🧂 Forhåndsbehandlingen – det som må gjøres i god tid <span class="orn">✦</span></h2>
+    <p class="lede">Pinnekjøtt er tørket kjøtt – det blir ikke mykt uten lang bløtlegging, og kubebrødet blir ikke godt uten heving. Derfor må disse tingene gjøres <b>før</b> selve stekedagen.</p>
+    <div class="prep-grid">
+      <div class="prep"><h3>🥓 Pinnekjøttet – tørr oppbevaring</h3><span class="when">48 timer før (2 dager før)</span>
+        <p>Kjøp 3 kg pinnekjøtt og røkt flis. Sortér ribbene, og oppbevar dem <b>tørt</b> i papirpose eller kartong på kjøkkenbenken. Aldri i kjøleskap (fukt) eller i plast (tørker ikke). Sjekk at pakkene er tørre og uten mugg.</p></div>
+      <div class="prep"><h3>🛁 Bløtleggingen</h3><span class="when">24 timer før – 20 timer totalt</span>
+        <p>Legg alt kjøttet i en stor bolle eller stekepanne og dekk med <b>kaldt</b> vann. Bytt vannet etter 12 timer. Hold bollen kjølig. Salt først etter bløtleggingen – salt før trekker fukt ut av kjøttet.</p></div>
+      <div class="prep"><h3>🍞 Kubebrød-deigen</h3><span class="when">6 timer før servering</span>
+        <p>Løs opp gjæren i lunken melk, rør inn mel, salt, sukker og smør. La deigen heve 30 minutter til den er dobbel i størrelse <b>før</b> du steker den – bak den mens ovnen er ledig, før pinnekjøttet går inn.</p></div>
+      <div class="prep"><h3>🥔 Poteter og kålrot</h3><span class="when">2 timer før servering</span>
+        <p>Skrell og del poteter og kålrot i jevne biter, så kokingstiden blir lik. Kok potetene i lettsaltet vann og kålroten separat, og mos kålroten med smør og litt melk.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    🎄 Laget for julaften · Servering kl. 19:00 den 24. desember · God jul! 🎄<br>
+    <small>Tidspunktene beregnes automatisk for neste 24. desember. Timere og avhukinger lagres bare i nettleseren din.</small>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ---------- julelys ---------- */
+(function(){
+  const colors=["#f87171","#fbbf24","#4ade80","#60a5fa","#f472b6","#fde68a"];
+  const box=document.getElementById("lights");
+  for(let i=0;i<28;i++){
+    const d=document.createElement("div");
+    d.className="bulb"; d.style.color=colors[i%colors.length];
+    d.style.animationDelay=(i*0.17)+"s"; d.style.animationDuration=(1.3+(i%4)*0.25)+"s";
+    box.appendChild(d);
+  }
+})();
+
+/* ---------- snø ---------- */
+(function(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv=document.getElementById("snow"), ctx=cv.getContext("2d");
+  let W,H,flakes=[];
+  function resize(){ W=cv.width=innerWidth; H=cv.height=innerHeight;
+    flakes=Array.from({length:Math.min(140,innerWidth/9)},()=>({
+      x:Math.random()*W, y:Math.random()*H, r:1+Math.random()*2.6,
+      s:.4+Math.random()*1.1, drift:Math.random()*1.2-.6 })); }
+  addEventListener("resize",resize); resize();
+  (function loop(){
+    ctx.clearRect(0,0,W,H); ctx.fillStyle="rgba(255,255,255,.9)";
+    for(const f of flakes){
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2); ctx.fill();
+      f.y+=f.s; f.x+=f.drift; if(f.y>H+4){f.y=-4; f.x=Math.random()*W;}
+    }
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ---------- mål & oppgaver ---------- */
+function defaultDeadline(){
+  const now=new Date();
+  let d=new Date(now.getFullYear(),11,24,19,0,0);
+  if(now>=d) d=new Date(now.getFullYear()+1,11,24,19,0,0);
+  return d;
+}
+let persons=6, D=defaultDeadline();
+const settingsKey="pinnekjott-settings";
+function saveSettings(){ try{ localStorage.setItem(settingsKey, JSON.stringify({persons, deadline:D.toISOString()})); }catch(e){} }
+(function loadSettings(){
+  try{
+    const s=JSON.parse(localStorage.getItem(settingsKey)||"null");
+    if(s){
+      if(Number.isInteger(s.persons) && s.persons>=1 && s.persons<=20) persons=s.persons;
+      const d=new Date(s.deadline);
+      if(!isNaN(d)) D=d;
+    }
+  }catch(e){}
+})();
+const DAY=["søndag","mandag","tirsdag","onsdag","torsdag","fredag","lørdag"];
+const MON=["jan","feb","mar","apr","mai","jun","jul","aug","sep","okt","nov","des"];
+const fmt=d=>`${DAY[d.getDay()]} ${d.getDate()}. ${MON[d.getMonth()]} kl. ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+const fmtShort=d=>`${d.getDate()}. ${MON[d.getMonth()]} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
+function durText(min){
+  if(min===0) return "Måltid";
+  if(min<60) return min+" min";
+  const h=Math.floor(min/60), m=min%60;
+  return h+(m?` t ${m} min`:" t");
+}
+function countdownText(ms){
+  if(ms<0) ms=0;
+  const s=Math.floor(ms/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600),
+        m=Math.floor(s%3600/60), ss=s%60;
+  const p=n=>String(n).padStart(2,"0");
+  return d>0 ? `${d} d ${p(h)} t ${p(m)} min ${p(ss)} s`
+             : `${p(h)} t ${p(m)} min ${p(ss)} s`;
+}
+const nb=n=>String(n).replace(".",",");
+function fmtWeight(g){ return g>=1000 ? nb(Math.round(g/100)/10)+" kg" : Math.round(g)+" g"; }
+function fmtLiters(l){ return nb(Math.round(l*10)/10)+" l"; }
+function quantities(){ const p=persons; return {
+  pinnekjott: fmtWeight(500*p),
+  poteter: fmtWeight(250*p),
+  kalrot: fmtWeight(Math.round(1000*p/6/50)*50),
+  smor: Math.round(200*p/6/10)*10+" g",
+  mel: Math.round(500*p/6/10)*10+" g",
+  gjar: Math.max(5,Math.round(25*p/6))+" g",
+  melk: fmtLiters(0.5*p/6),
+  sukker: Math.max(1,Math.round(p/6))+" ss",
+  salt: Math.max(1,Math.round(p/6))+" ts",
+  smorBrod: Math.round(30*p/6/5)*5+" g",
+  ol: fmtLiters(0.25*p),
+  broed: `${Math.max(4,Math.round(8*p/6))}–${Math.max(5,Math.round(10*p/6))} runde brød`
+}; }
+function fillQty(str){ const q=quantities(); return String(str).replace(/\{(\w+)\}/g,(m,k)=>k in q?q[k]:m); }
+
+/* offset = minutter før 19:00, duration = varighet i minutter */
+const TASKS=[
+ {id:"buy-dry", offset:2880, duration:30, title:"🛒 Kjøp pinnekjøtt og flis",
+  details:["Kjøp {pinnekjott} pinnekjøtt (ca. 500 g per person før bløtlegging) og 2–3 håndfuller røkt flis (bjørk eller gran).","Sjekk at pakkene er tørre, uten mugg, og at ribbene er hele. Spør i butikken om røkeflis til pinnekjøtt."]},
+ {id:"store-dry", offset:2850, duration:10, title:"🧺 Sortér og oppbevar pinnekjøttet tørt",
+  details:["Sortér ribbene i en tørr papirpose eller kartong på kjøkkenbenken eller et tørt, kjølig sted.","IKKE kjøleskap (fukt gir mugg) og IKKE plast (tørker ikke). Hold det tørt til bløtleggingen."]},
+ {id:"shopping", offset:1620, duration:30, title:"🛒 Handle inn ferske varer",
+  details:["Poteter {poteter}, kålrot {kalrot}, smør, sennep, melk, øl/kvass og alle kubebrød-varene (se handlelisten).","Sjekk at du har alt til kubebrød hjemme før du går – gjær og melk må være ferske."]},
+ {id:"soak", offset:1440, duration:1200, title:"🛁 Start bløtleggingen av pinnekjøttet",
+  details:["Legg ALT kjøttet i en stor bolle eller stekepanne og dekk med kaldt vann som dekker helt.","Hold bollen kjølig (kjøleskap eller kjølig kjøkken). Bytt vannet etter 12 timer – neste oppgave. Ikke salt ennå."]},
+ {id:"water", offset:720, duration:5, title:"💧 Bytt vannet i bløtleggingen",
+  details:["Hell av vannet, skyll lett, og dekk med friskt kaldt vann.","Sjekk at ribbene er begynt å mykne – nå er du halvveis i bløtleggingen."]},
+ {id:"check", offset:540, duration:10, title:"🔍 Sjekk utstyr og forbered arbeidsplassen",
+  details:["Frem stekebrett med rist, flis, grovt salt, steketermometer og en klut til kubebrød.","Vask arbeidsbenken og ta frem pottene til poteter og kålrot."]},
+ {id:"dough", offset:360, duration:30, title:"🍞 Rør kubebrød-deigen",
+  details:["Løs opp {gjar} fersk gjær i {melk} lunken melk (ca. 37 °C) med {sukker} sukker.","Rør inn {mel} hvetemel, {salt} salt og {smorBrod} smør. Dekk og la heve 30 min til dobbel størrelse."]},
+ {id:"bread", offset:330, duration:45, title:"🔥 Stek kubebrødene",
+  details:["Form {broed} og stek på 200–225 °C i 20–25 min til gylden.","Dekk med fuktig klut og hold varmt. Bak FØR pinnekjøttet går i ovnen, så ovnen er fri til 150 °C."]},
+ {id:"takeout", offset:240, duration:15, title:"🥓 Ta pinnekjøttet opp av vannet",
+  details:["Hell av vannet og la ribbene dryppe av på risten – ikke skyll mer enn nødvendig.","Fordel ribbene jevnt på stekebrettet og dryss lett med grovt salt."]},
+ {id:"preheat", offset:225, duration:15, title:"🌡️ Forvarm ovnen til 150 °C",
+  details:["Forvarm til 150 °C (140 °C med vifte).","Legg flisen på bunnen av stekebrettet under risten – flisen gir røksmak."]},
+ {id:"cook", offset:210, duration:210, title:"🎄 Stek pinnekjøttet",
+  details:["Sett inn ribbene, steng døren og IKKE åpne de første 2 timene.","Stek i 3,5 timer til ribbene er myke og lett løsner fra beinet. Hold varmt til servering."]},
+ {id:"veg", offset:120, duration:30, title:"🥔 Skrell poteter og kålrot",
+  details:["Skrell {poteter} poteter og {kalrot} kålrot, del i jevne biter og skyll.","Ta frem smør, sennep og melk til servering."]},
+ {id:"boil", offset:90, duration:45, title:"🍲 Kok poteter og kålrot",
+  details:["Kok potetene i lettsaltet vann i 20–25 min og kålroten separat i 20 min til myk.","Hold begge varme under lokk mens du gjør resten."]},
+ {id:"mash", offset:45, duration:15, title:"🥄 Mos kålroten",
+  details:["Mos kålroten med smør og litt melk, smak til med salt og pepper.","Hold varm til servering."]},
+ {id:"table", offset:30, duration:15, title:"🍽️ Sett bordet og hent drikke",
+  details:["Sett frem kubebrød, poteter, sennep, smør og glass.","Hent øl eller kvass. Sjekk at pinnekjøttet fortsatt steker fint."]},
+ {id:"final", offset:15, duration:15, title:"✅ Siste sjekk før servering",
+  details:["Sjekk at poteter og kålrot fortsatt er varme – varm opp kort om nødvendig.","Ta frem alt, fyll glassene og pust ut. 🎄"]},
+ {id:"serve", offset:0, duration:0, title:"🎉 Server pinnekjøttet!",
+  details:["Pinnekjøtt med poteter, kålrotpuré, kubebrød, sennep og øl/kvass.","God jul! 🎄"]},
+];
+function computeTaskTimes(){
+  TASKS.forEach(t=>{
+    t.start=new Date(D.getTime()-t.offset*60000);
+    t.end=new Date(t.start.getTime()+t.duration*60000);
+  });
+}
+
+/* ---------- handleliste ---------- */
+const SHOP=[
+ {cat:"🥓 Hovedrett – kjøp 48 timer før", items:[
+   ["Pinnekjøtt, tørket lam – {pinnekjott} (ca. 500 g per person)","Kjøp 48 timer før, hold tørt"],
+   ["Røkt flis, bjørk eller gran – 2–3 håndfuller",""],
+   ["Grovt salt – 1 pakke",""]]},
+ {cat:"🥔 Tilbehør", items:[
+   ["Poteter – {poteter}",""],
+   ["Kålrot – {kalrot}",""],
+   ["Smør – {smor}",""],
+   ["Sennep – 1 krukke",""]]},
+ {cat:"🍞 Kubebrød", items:[
+   ["Hvetemel – {mel}",""],
+   ["Fersk gjær – {gjar}",""],
+   ["Melk – {melk}",""],
+   ["Sukker – {sukker}",""],
+   ["Smør – {smorBrod} (i tillegg)",""]]},
+ {cat:"🍺 Drikke", items:[
+   ["Øl – {ol} (eller kvass – {ol})","Øl er tradisjonelt til pinnekjøtt"],
+   ["Juice/brus til barna – valgfritt",""]]},
+ {cat:"🧰 Sjekk at du har hjemme", items:[
+   ["Stor bolle / stekepanne til bløtlegging","Må dekke {pinnekjott} kjøtt med vann"],
+   ["Stekebrett med rist",""],
+   ["To kokekar (poteter + kålrot)",""],
+   ["Klut til kubebrød",""],
+   ["Steketermometer – valgfritt",""]]},
+];
+let shopKey="pinnekjott-shop-"+D.toISOString().slice(0,10);
+let shopDone=new Set();
+const shopGrid=document.getElementById("shop-grid");
+function buildShop(){
+  shopGrid.innerHTML="";
+  SHOP.forEach((g,gi)=>{
+  const div=document.createElement("div"); div.className="shop-cat";
+  const h=document.createElement("h3"); h.textContent=g.cat; div.appendChild(h);
+  g.items.forEach((it,ii)=>{
+    const key=gi+"-"+ii;
+    const lab=document.createElement("label");
+    if(shopDone.has(key)) lab.className="done";
+    const cb=document.createElement("input"); cb.type="checkbox"; cb.checked=shopDone.has(key);
+    const sp=document.createElement("span");
+    sp.innerHTML=fillQty(it[0])+(it[1]?`<span class="when">${fillQty(it[1])}</span>`:"");
+    lab.append(cb,sp); div.appendChild(lab);
+    cb.addEventListener("change",()=>{
+      cb.checked?shopDone.add(key):shopDone.delete(key);
+      localStorage.setItem(shopKey,JSON.stringify([...shopDone]));
+      lab.classList.toggle("done",cb.checked); renderShopStatus();
+    });
+  });
+    shopGrid.appendChild(div);
+  });
+  renderShopStatus();
+}
+function renderShopStatus(){
+  const total=SHOP.reduce((n,g)=>n+g.items.length,0);
+  document.getElementById("shop-status").textContent=`✓ ${shopDone.size} av ${total} ting kjøpt`;
+}
+document.getElementById("shop-reset").addEventListener("click",()=>{
+  shopDone.clear(); localStorage.setItem(shopKey,"[]");
+  shopGrid.querySelectorAll("input").forEach(i=>{i.checked=false;i.closest("label").classList.remove("done");});
+  renderShopStatus();
+});
+renderShopStatus();
+
+/* ---------- oppgaver ---------- */
+let doneKey="pinnekjott-done-"+D.toISOString().slice(0,10);
+let done=new Set();
+const activeTimers={}; // id -> {end: epoch ms, total: ms}
+let timerKey="pinnekjott-timers-"+D.toISOString().slice(0,10);
+function saveTimers(){ localStorage.setItem(timerKey, JSON.stringify(activeTimers)); }
+function restoreTimers(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(timerKey)||"{}");
+    for(const [id,at] of Object.entries(saved)){
+      if(at && typeof at.end==="number" && typeof at.total==="number" && els[id] && els[id].btn)
+        activeTimers[id]=at;
+    }
+  }catch(e){}
+  for(const id of Object.keys(activeTimers)) els[id].btn.textContent="⏹ Stopp timer";
+}
+const els={};
+
+const tasksEl=document.getElementById("tasks");
+function buildTasks(){
+  tasksEl.innerHTML="";
+  for(const k of Object.keys(els)) delete els[k];
+  TASKS.forEach(t=>{
+  const card=document.createElement("article");
+  card.className="task"; card.id="task-"+t.id;
+  card.innerHTML=`
+    <div class="task-head">
+      <div class="time-badge"><small>Start</small>${fmtShort(t.start)}</div>
+      <div class="title">${t.title}</div>
+      <span class="pill upcoming">…</span>
+    </div>
+    <p class="meta">Starter <b>${fmt(t.start)}</b> · Ferdig <b>${fmt(t.end)}</b> · Varighet <b>${durText(t.duration)}</b> · <span class="count">…</span></p>
+    <ul class="details">${t.details.map(d=>`<li>${fillQty(d)}</li>`).join("")}</ul>
+    <div class="task-actions">
+      <label><input type="checkbox" class="done-box" ${done.has(t.id)?"checked":""}> Markér som gjort</label>
+      ${t.duration?`<button class="btn green timer-btn" type="button">▶ Start timer (${durText(t.duration)})</button>`:""}
+      <span class="timer-status"></span>
+    </div>
+    ${t.duration?`<div class="timerbar"><div></div></div>`:""}`;
+  tasksEl.appendChild(card);
+  els[t.id]={
+    card, pill:card.querySelector(".pill"), count:card.querySelector(".count"),
+    box:card.querySelector(".done-box"), btn:card.querySelector(".timer-btn"),
+    bar:card.querySelector(".timerbar"), fill:card.querySelector(".timerbar div"),
+    status:card.querySelector(".timer-status")
+  };
+  els[t.id].box.addEventListener("change",e=>{
+    e.target.checked?done.add(t.id):done.delete(t.id);
+    localStorage.setItem(doneKey,JSON.stringify([...done]));
+    tick();
+  });
+  if(els[t.id].btn) els[t.id].btn.addEventListener("click",()=>toggleTimer(t));
+  });
+}
+document.getElementById("task-reset").addEventListener("click",()=>{
+  done.clear(); localStorage.setItem(doneKey,"[]");
+  Object.values(els).forEach(e=>{ if(e.box) e.box.checked=false; });
+  tick();
+});
+
+function beep(){
+  try{
+    const ctx=new (window.AudioContext||window.webkitAudioContext)();
+    [0,400,800].forEach((off,i)=>{
+      const o=ctx.createOscillator(), g=ctx.createGain();
+      o.frequency.value=880; o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(.001,ctx.currentTime+off/1000);
+      g.gain.exponentialRampToValueAtTime(.15,ctx.currentTime+off/1000+.05);
+      g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+off/1000+.3);
+      o.start(ctx.currentTime+off/1000); o.stop(ctx.currentTime+off/1000+.35);
+    });
+  }catch(e){}
+}
+function toggleTimer(t){
+  const e=els[t.id];
+  if(activeTimers[t.id]){ delete activeTimers[t.id]; saveTimers(); e.btn.textContent=`▶ Start timer (${durText(t.duration)})`; tick(); return; }
+  activeTimers[t.id]={end:Date.now()+t.duration*60000, total:t.duration*60000}; saveTimers();
+  e.btn.textContent="⏹ Stopp timer"; tick();
+}
+
+/* ---------- pågående oppgaver (kjørende timere) ---------- */
+const runningEls={}; // id -> {row, status, fill, btn}
+function syncRunningPanel(){
+  const panel=document.getElementById("running");
+  const rows=document.getElementById("running-rows");
+  const ids=Object.keys(activeTimers);
+  panel.hidden=ids.length===0;
+  for(const id of Object.keys(runningEls)){
+    if(!activeTimers[id]){ runningEls[id].row.remove(); delete runningEls[id]; }
+  }
+  for(const id of ids){
+    const t=TASKS.find(x=>x.id===id), at=activeTimers[id];
+    if(!t) continue;
+    const rem=Math.max(0, at.end-Date.now());
+    if(!runningEls[id]){
+      const row=document.createElement("div"); row.className="run-row";
+      const title=document.createElement("span"); title.className="run-title"; title.textContent=t.title;
+      const status=document.createElement("span"); status.className="run-status";
+      const btn=document.createElement("button"); btn.type="button"; btn.className="btn"; btn.textContent="⏹ Stopp";
+      btn.addEventListener("click",()=>toggleTimer(t));
+      const bar=document.createElement("div"); bar.className="run-bar";
+      const fill=document.createElement("div"); bar.appendChild(fill);
+      row.append(title, status, btn, bar); rows.appendChild(row);
+      runningEls[id]={row, status, fill, btn};
+    }
+    const started=new Date(at.end-at.total);
+    runningEls[id].status.textContent=`⏱ ${countdownText(rem)} igjen · startet kl. ${String(started.getHours()).padStart(2,"0")}:${String(started.getMinutes()).padStart(2,"0")}`;
+    runningEls[id].fill.style.width=Math.round((1-rem/at.total)*100)+"%";
+  }
+}
+
+/* ---------- hovedløkke: oppdaterer alt hvert sekund ---------- */
+function tick(){
+  const now=new Date();
+  /* nedtelling til 19:00 */
+  document.getElementById("target-label").textContent=
+    `Mål: ${DAY[D.getDay()]} ${D.getDate()}. ${MON[D.getMonth()]} ${D.getFullYear()} kl. ${String(D.getHours()).padStart(2,"0")}:${String(D.getMinutes()).padStart(2,"0")} – pinnekjøttet skal være klart!`;
+  const left=D-now;
+  const units=[["Dager",Math.max(0,Math.floor(left/86400000))],
+               ["Timer",Math.max(0,Math.floor(left/3600000)%24)],
+               ["Minutter",Math.max(0,Math.floor(left/60000)%60)],
+               ["Sekunder",Math.max(0,Math.floor(left/1000)%60)]];
+  document.getElementById("digits").innerHTML=units.map(([l,v])=>
+    `<div class="digit"><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+  if(left<=0) document.getElementById("digits").innerHTML=`<div class="digit" style="min-width:200px"><b>🎄</b><span>Julaften!</span></div>`;
+
+  /* status per oppgave */
+  let current=null, next=null, last=null;
+  for(const t of TASKS){
+    const e=els[t.id];
+    let cls, pill, txt;
+    if(done.has(t.id)){ cls="done"; pill=`✓ Gjort`; txt="✓ Ferdig – godt jobbet!"; }
+    else if(now>=t.start && now<t.end){ cls="now"; pill="● Nå"; txt=`🔴 PÅGÅR – gjenstår ${countdownText(t.end-now)}`; current=t; }
+    else if(now>=t.end){ cls="overdue"; pill="⏰ Burde være gjort"; txt="⏰ Tidspunktet er passert – burde være gjort"; last=t; }
+    else { cls="upcoming"; pill="⏳ Snart"; txt=`Starter om ${countdownText(t.start-now)}`; if(!next) next=t; }
+    e.card.className="task "+cls+(t===current?" now":"")+(t===next?" next":"");
+    e.pill.className="pill "+(done.has(t.id)?"done":cls==="now"?"now":cls==="overdue"?"overdue":"upcoming");
+    e.pill.textContent=pill;
+    if(!activeTimers[t.id]) e.count.textContent=txt;
+    /* aktiv timer */
+    if(activeTimers[t.id]){
+      const at=activeTimers[t.id], rem=at.end-Date.now();
+      e.bar.classList.add("show");
+      if(rem<=0){
+        delete activeTimers[t.id]; saveTimers();
+        e.fill.style.width="100%";
+        e.status.textContent="🎉 Timer ferdig!"; e.btn.textContent=`▶ Start timer (${durText(t.duration)})`;
+        beep();
+      }else{
+        e.fill.style.width=Math.round((1-rem/at.total)*100)+"%";
+        e.status.textContent=`⏱ Timer: ${countdownText(rem)} igjen`;
+        e.count.textContent=`⏱ Timer pågår – ${countdownText(rem)} igjen`;
+      }
+    }else if(!e.card.classList.contains("done")){
+      if(e.bar) e.bar.classList.remove("show"); e.status.textContent="";
+      if(e.btn && e.btn.textContent.includes("Stopp")) e.btn.textContent=`▶ Start timer (${durText(t.duration)})`;
+    }
+  }
+  document.getElementById("task-status").textContent=`✓ ${done.size} av ${TASKS.length} oppgaver avhukede`;
+
+  /* --- hvor er du nå? --- */
+  const first=TASKS[0].start;
+  const pct=Math.min(100,Math.max(0,(now-first)/(D-first)*100));
+  document.getElementById("track-fill").style.width=pct+"%";
+  document.getElementById("track-start").textContent=fmtShort(first);
+  const clockTxt=`Klokken er nå <span class="clock">${fmt(now)}</span>.`;
+  let main;
+  if(now>=D) main=`🎉 <b>19:00 er nådd!</b> Pinnekjøttet burde være på bordet – god jul!`;
+  else if(current) main=`<span class="big">🔴 Du burde være i gang med: ${current.title}</span><br>Startet ${fmtShort(current.start)} · gjenstår ${countdownText(current.end-now)}.`;
+  else if(now<first) main=`<span class="big">🎄 Forberedelsene starter om ${countdownText(first-now)}.</span><br>Første oppgave: ${TASKS[0].title} (${fmt(TASKS[0].start)}).`;
+  else if(next) main=`<span class="big">⏳ Du er mellom oppgaver.</span><br>Neste: <b>${next.title}</b> – starter om ${countdownText(next.start-now)} (${fmtShort(next.start)}).`;
+  else main="🎄 Alt er gjort – god jul!";
+  document.getElementById("where-text").innerHTML=clockTxt+" "+main;
+  const mini=(l,t,s)=>`<div class="mini"><small>${l}</small><b>${t||"–"}</b>${s?`<span>${s}</span>`:""}</div>`;
+  document.getElementById("where-row").innerHTML=
+    mini("⬅ Siste – burde være gjort", last?last.title:null, last?`Ferdig ${fmtShort(last.end)}${done.has(last.id)?" · ✓ avhukede":""}`:"Ingenting ennå")+
+    mini("🔴 Nå", current?current.title:null, current?`Gjenstår ${countdownText(current.end-now)}`:"Ingen pågående oppgave")+
+    mini("➡ Neste", next?next.title:null, next?`Starter om ${countdownText(next.start-now)} (${fmtShort(next.start)})`:"Ingen flere oppgaver");
+  syncRunningPanel();
+}
+/* ---------- innstillinger: personer + ferdig-tidspunkt (lagres i localStorage) ---------- */
+function updateRecipe(){
+  const q=quantities();
+  document.querySelectorAll("[data-q]").forEach(el=>{ if(q[el.dataset.q]) el.textContent=q[el.dataset.q]; });
+  document.getElementById("recipe-title-text").textContent=`📖 Oppskriften – pinnekjøtt for ${persons}`;
+  document.getElementById("hero-persons").textContent=`${persons} personer`;
+  document.getElementById("hero-deadline").textContent=`kl. ${String(D.getHours()).padStart(2,"0")}:${String(D.getMinutes()).padStart(2,"0")} den ${D.getDate()}. ${MON[D.getMonth()]} ${D.getFullYear()}`;
+  document.getElementById("settings-note").textContent=`Planen er nå for ${persons} ${persons===1?"person":"personer"}, ferdig ${DAY[D.getDay()]} ${D.getDate()}. ${MON[D.getMonth()]} kl. ${String(D.getHours()).padStart(2,"0")}:${String(D.getMinutes()).padStart(2,"0")}. Alle mengder og tidspunkter er oppdatert – og valgene lagres, så de er fortsatt der etter reload.`;
+}
+function applySettings(p, d){
+  persons=p; D=d; computeTaskTimes();
+  shopKey="pinnekjott-shop-"+D.toISOString().slice(0,10);
+  doneKey="pinnekjott-done-"+D.toISOString().slice(0,10);
+  timerKey="pinnekjott-timers-"+D.toISOString().slice(0,10);
+  shopDone=new Set(JSON.parse(localStorage.getItem(shopKey)||"[]"));
+  done=new Set(JSON.parse(localStorage.getItem(doneKey)||"[]"));
+  for(const k of Object.keys(activeTimers)) delete activeTimers[k];
+  for(const k of Object.keys(runningEls)){ runningEls[k].row.remove(); delete runningEls[k]; }
+  saveSettings();
+  const pi=document.getElementById("persons"), dd=document.getElementById("deadline-date"), dt=document.getElementById("deadline-time");
+  if(pi) pi.value=persons;
+  if(dd) dd.value=`${D.getFullYear()}-${String(D.getMonth()+1).padStart(2,"0")}-${String(D.getDate()).padStart(2,"0")}`;
+  if(dt) dt.value=`${String(D.getHours()).padStart(2,"0")}:${String(D.getMinutes()).padStart(2,"0")}`;
+  buildShop(); buildTasks(); updateRecipe(); restoreTimers(); tick();
+}
+(function wireSettings(){
+  const pi=document.getElementById("persons"), dd=document.getElementById("deadline-date"), dt=document.getElementById("deadline-time");
+  pi.addEventListener("change",()=>{
+    const p=Math.min(20,Math.max(1,parseInt(pi.value,10)||6));
+    applySettings(p, D);
+  });
+  function applyDateTime(){
+    if(!dd.value || !dt.value) return;
+    const [y,m,day]=dd.value.split("-").map(Number), [hh,mm]=dt.value.split(":").map(Number);
+    const d=new Date(y,m-1,day,hh,mm,0);
+    if(!isNaN(d)) applySettings(persons, d);
+  }
+  dd.addEventListener("change",applyDateTime);
+  dt.addEventListener("change",applyDateTime);
+  document.getElementById("settings-reset").addEventListener("click",()=>{
+    try{ localStorage.removeItem(settingsKey); }catch(e){}
+    applySettings(6, defaultDeadline());
+  });
+})();
+applySettings(persons, D);
+setInterval(tick,1000);
+</script>
+</body>
+</html>
